@@ -1,65 +1,126 @@
-
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ca">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Juego de preguntas</title>
+
+  <title>Joc de preguntes</title>
+
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
 </head>
+
 <body>
   <main class="juego">
     <header class="cabecera">
-      <p id="progreso">PREGUNTA 1 / 15</p>
+      <p id="progreso">PREGUNTA</p>
 
-      <div class="nombre-grupo">Quiz Projecte</div>
+      <div class="nombre-grupo">NOM DEL GRUP</div>
 
       <div class="marcador">
-        <span>puntos</span>
-        <span id="puntos" class="puntos">0/15</span>
+        <span>Punts</span>
+        <span id="puntos" class="puntos">0/0</span>
       </div>
 
-      <div id="tiempo" class="tiempo" aria-label="Tiempo restante">
+      <div
+        id="tiempo"
+        class="tiempo"
+        role="timer"
+        aria-label="Temps restant"
+      >
         15 s
       </div>
     </header>
 
-    <section class="panel-pregunta" aria-label="Pregunta actual">
-      <h1 id="pregunta">PREGUNTA 1: ejemplo</h1>
+    <section class="panel-pregunta" aria-labelledby="pregunta">
+      <h1 id="pregunta">Carregant preguntes...</h1>
     </section>
 
-    <!-- Mensaje y botones entre el enunciado y las respuestas -->
+    <!-- Missatges i controls entre la pregunta i les respostes -->
     <div class="controles">
       <p id="mensaje" role="status"></p>
 
-      <button id="siguiente" class="boton-control" type="button" hidden>
-        Siguiente pregunta
-      </button>
+      <div class="botones-controles">
+        <button
+          id="comodin"
+          class="boton-control"
+          type="button"
+          title="Elimina una resposta incorrecta. Tens dos comodins per partida."
+          disabled
+        >
+          Comodí (2/2)
+        </button>
 
-      <button id="reiniciar" class="boton-control" type="button" hidden>
-        Volver a jugar
-      </button>
+        <button
+          id="siguiente"
+          class="boton-control"
+          type="button"
+          hidden
+        >
+          Pregunta següent
+        </button>
+
+        <button
+          id="reiniciar"
+          class="boton-control"
+          type="button"
+          hidden
+        >
+          Tornar a jugar
+        </button>
+      </div>
     </div>
 
-    <section id="respuestas" class="respuestas" aria-label="Respuestas">
-      <button class="respuesta roja" type="button" data-indice="0">
-        <strong>A.</strong> <span></span>
+    <section
+      id="respuestas"
+      class="respuestas"
+      aria-label="Opcions de resposta"
+      hidden
+    >
+      <button
+        class="respuesta roja"
+        type="button"
+        data-indice="0"
+        disabled
+      >
+        <strong>A.</strong>
+        <span></span>
       </button>
 
-      <button class="respuesta verde" type="button" data-indice="1">
-        <strong>B.</strong> <span></span>
+      <button
+        class="respuesta verde"
+        type="button"
+        data-indice="1"
+        disabled
+      >
+        <strong>B.</strong>
+        <span></span>
       </button>
 
-      <button class="respuesta amarilla" type="button" data-indice="2">
-        <strong>C.</strong> <span></span>
+      <button
+        class="respuesta amarilla"
+        type="button"
+        data-indice="2"
+        disabled
+      >
+        <strong>C.</strong>
+        <span></span>
       </button>
 
-      <button class="respuesta azul" type="button" data-indice="3">
-        <strong>D.</strong> <span></span>
+      <button
+        class="respuesta azul"
+        type="button"
+        data-indice="3"
+        disabled
+      >
+        <strong>D.</strong>
+        <span></span>
       </button>
     </section>
+
+    <noscript>
+      <p>Has d'activar JavaScript per poder jugar.</p>
+    </noscript>
   </main>
 </body>
-
 </html>
