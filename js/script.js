@@ -1,251 +1,7 @@
-const preguntas = [
-  {
-    texto: "De quin país és aquesta bandera?",
-    imagen: "assets/egipte.png",
-    opciones: ["Xina", "Islàndia", "Egipte", "Hèlsinki"],
-    correcta: 2
-  },
-  {
-    texto: "Quina és la capital de Nova Zelanda? 🇳🇿",
-    opciones: ["Auckland", "Wellington", "Christchurch", "Hamilton"],
-    correcta: 1
-  },
-  {
-    texto: "De quin país és aquesta bandera?",
-    imagen: "assets/polonia.png",
-    opciones: ["Polònia", "Turquia", "Suïssa", "Ucraïna"],
-    correcta: 0
-  },
-  {
-    texto: "Quina és la capital de Grècia? 🇬🇷",
-    opciones: ["Roma", "Atenes", "Lisboa", "Istanbul"],
-    correcta: 1
-  },
-  {
-    texto: "Quina és la capital d'aquesta bandera?",
-    imagen: "assets/portugal.png",
-    opciones: ["Oslo", "Hèlsinki", "Lisboa", "Copenhaguen"],
-    correcta: 2
-  },
-  {
-    texto: "Quina és la capital del Japó? 🇯🇵",
-    opciones: ["Pequín", "Seül", "Tòquio", "Bangkok"],
-    correcta: 2
-  },
-  {
-    texto: "Quina és la capital d'Alemanya?",
-    imagen: "assets/alemanya.png",
-    opciones: ["Berlín", "Viena", "Brussel·les", "Amsterdam"],
-    correcta: 0
-  },
-  {
-    texto: "Quina és la capital de Suïssa? 🇨🇭",
-    opciones: ["Zuric", "Ginebra", "Berna", "Basilea"],
-    correcta: 2
-  },
-  {
-    texto: "De quin país és aquesta bandera?",
-    imagen: "assets/noruega.png",
-    opciones: ["Noruega", "Irlanda", "Mèxic", "Bulgària"],
-    correcta: 0
-  },
-  {
-    texto: "Quina és la capital d'Austràlia? 🇦🇺",
-    opciones: ["Sydney", "Melbourne", "Canberra", "Perth"],
-    correcta: 2
-  },
-  {
-    texto: "Quina d'aquestes banderes és la de Brasil?",
-    opciones: [
-      { imagen: "assets/brasil.png" },
-      { imagen: "assets/argentina.png" },
-      { imagen: "assets/alemanya.png" },
-      { imagen: "assets/estats units.png" }
-    ],
-    correcta: 0
-  },
-  {
-    texto: "Quin és el país de Ottawa? 🇨🇦",
-    opciones: ["Tailàndia", "Croàcia", "Marroc", "Canadà"],
-    correcta: 3
-  },
-  {
-    texto: "Quina és la capital d'Itàlia? 🇮🇹",
-    opciones: ["Venècia", "Roma", "Milà", "Nàpols"],
-    correcta: 1
-  },
-  {
-    texto: "Quina d'aquestes banderes és la d'Irlanda?",
-    opciones: [
-      { imagen: "assets/ecuador.png" },
-      { imagen: "assets/irlanda.png" },
-      { imagen: "assets/canada.png" },
-      { imagen: "assets/singapur.png" }
-    ],
-    correcta: 1
-  },
-  {
-    texto: "Quina és la capital de Mèxic? 🇲🇽",
-    opciones: ["Lima", "Bogotà", "Ciutat de Mèxic", "Santiago de Xile"],
-    correcta: 2
-  },
-  {
-    texto: "De quin país és aquesta bandera?",
-    imagen: "assets/suecia.png",
-    opciones: ["Espanya", "Suècia", "Rússia", "Portugal"],
-    correcta: 1
-  },
-  {
-    texto: "Quin oceà té el país de Suïssa?",
-    opciones: ["Oceà Atlàntic", "Oceà Pacífic", "Oceà Índic", "Cap"],
-    correcta: 3
-  },
-  {
-    texto: "Quin oceà toca l'Uruguai?",
-    opciones: ["Oceà Atlàntic", "Oceà Pacífic", "Oceà Índic", "Cap"],
-    correcta: 0
-  },
-  {
-    texto: "Quants oceans hi ha al món?",
-    opciones: ["7", "3", "5", "6"],
-    correcta: 2
-  },
-  {
-    texto: "Quants continents hi ha segons el model de 7 continents?",
-    opciones: ["6", "4", "5", "7"],
-    correcta: 3
-  },
-  {
-    texto: "Quin és el riu més llarg del món?",
-    opciones: ["Ebre", "Nil", "Tàmesi", "Sena"],
-    correcta: 1
-  },
-  {
-    texto: "Quin és el país més petit del món?",
-    opciones: ["Mònaco", "Malta", "Vaticà", "Andorra"],
-    correcta: 2
-  },
-  {
-    texto: "Quin és l'oceà més gran?",
-    opciones: ["Atlàntic", "Índic", "Àrtic", "Pacífic"],
-    correcta: 3
-  },
-  {
-    texto: "Quin és el desert més gran del món?",
-    opciones: ["Sàhara", "Gobi", "Kalahari", "Antàrtida"],
-    correcta: 3
-  },
-  {
-    texto: "De quin país és aquesta bandera?",
-    imagen: "assets/argentina.png",
-    opciones: ["Brasil", "Argentina", "Uruguai", "Xile"],
-    correcta: 1
-  },
-  {
-    texto: "Quina és la capital de França? 🇫🇷",
-    opciones: ["Roma", "París", "Berlín", "Londres"],
-    correcta: 1
-  },
-  {
-    texto: "De quin país és aquesta bandera?",
-    imagen: "assets/brasil.png",
-    opciones: ["Mèxic", "Colòmbia", "Brasil", "Perú"],
-    correcta: 2
-  },
-  {
-    texto: "Quina és la capital de Noruega? 🇳🇴",
-    opciones: ["Oslo", "Estocolm", "Hèlsinki", "Copenhaguen"],
-    correcta: 0
-  },
-  {
-    texto: "De quin país és aquesta bandera?",
-    imagen: "assets/ecuador.png",
-    opciones: ["Equador", "Veneçuela", "Bolívia", "Paraguai"],
-    correcta: 0
-  },
-  {
-    texto: "Quin és el país més gran del món?",
-    opciones: ["Canadà", "Estats Units", "Xina", "Rússia"],
-    correcta: 3
-  },
-  {
-    texto: "De quin país és aquesta bandera?",
-    imagen: "assets/suecia.png",
-    opciones: ["Finlàndia", "Suècia", "Noruega", "Dinamarca"],
-    correcta: 1
-  },
-  {
-    texto: "Quina és la capital de Portugal? 🇵🇹",
-    opciones: ["Porto", "Lisboa", "Madrid", "Faro"],
-    correcta: 1
-  },
-  {
-    texto: "Quin és el continent més gran?",
-    opciones: ["Àfrica", "Europa", "Àsia", "Oceania"],
-    correcta: 2
-  },
-  {
-    texto: "De quin país és aquesta bandera?",
-    imagen: "assets/canada.png",
-    opciones: ["Estats Units", "Canadà", "Regne Unit", "Austràlia"],
-    correcta: 1
-  },
-  {
-    texto: "Quin riu passa per París?",
-    opciones: ["Nil", "Sena", "Tàmesi", "Danubi"],
-    correcta: 1
-  },
-  {
-    texto: "De quin país és aquesta bandera?",
-    imagen: "assets/irlanda.png",
-    opciones: ["Escòcia", "Irlanda", "Itàlia", "França"],
-    correcta: 1
-  },
-  {
-    texto: "Quina és la capital de l'Argentina? 🇦🇷",
-    opciones: ["Lima", "Buenos Aires", "Santiago", "Montevideo"],
-    correcta: 1
-  },
-  {
-    texto: "Quin país té forma de bota?",
-    opciones: ["Grècia", "Portugal", "Itàlia", "França"],
-    correcta: 2
-  },
-  {
-    texto: "De quin país és aquesta bandera?",
-    imagen: "assets/alemanya.png",
-    opciones: ["Bèlgica", "Alemanya", "Àustria", "Països Baixos"],
-    correcta: 1
-  },
-  {
-    texto: "Quina és la capital de la Xina? 🇨🇳",
-    opciones: ["Tòquio", "Seül", "Pequín", "Bangkok"],
-    correcta: 2
-  },
-  {
-    texto: "Quin oceà separa Amèrica d'Europa?",
-    opciones: ["Pacífic", "Índic", "Àrtic", "Atlàntic"],
-    correcta: 3
-  },
-  {
-    texto: "De quin país és aquesta bandera?",
-    imagen: "assets/portugal.png",
-    opciones: ["Espanya", "Itàlia", "Portugal", "França"],
-    correcta: 2
-  },
-  {
-    texto: "Quin país té més habitants del món?",
-    opciones: ["Índia", "Estats Units", "Brasil", "Japó"],
-    correcta: 0
-  },
-  {
-    texto: "Quina és la muntanya més alta del món?",
-    opciones: ["Mont Blanc", "K2", "Everest", "Aneto"],
-    correcta: 2
-  }
-];
+let preguntas = [];
 
 const SEGONS_PER_PREGUNTA = 15;
+const MAX_COMODINES = 2;
 
 const progreso = document.querySelector("#progreso");
 const pregunta = document.querySelector("#pregunta");
@@ -256,12 +12,21 @@ const botones = document.querySelectorAll(".respuesta");
 const mensaje = document.querySelector("#mensaje");
 const siguiente = document.querySelector("#siguiente");
 const reiniciar = document.querySelector("#reiniciar");
+const comodin = document.querySelector("#comodin");
 
 let preguntaActual = 0;
 let aciertos = 0;
 let respondida = false;
 let temporizador;
 let fechaLimite;
+let comodinesRestantes = MAX_COMODINES;
+let cargando = true;
+
+function actualizarComodin() {
+  comodin.textContent = `Comodí (${comodinesRestantes}/${MAX_COMODINES})`;
+  comodin.disabled =
+    cargando || respondida || comodinesRestantes === 0;
+}
 
 function actualizarTiempo() {
   const segundosRestantes = Math.max(
@@ -299,7 +64,6 @@ function mostrarPregunta() {
     imagen.src = actual.imagen;
     imagen.alt = "Bandera de la pregunta";
     imagen.className = "bandera-pregunta";
-
     pregunta.appendChild(imagen);
   }
 
@@ -309,6 +73,7 @@ function mostrarPregunta() {
   siguiente.hidden = true;
   reiniciar.hidden = true;
   respuestas.hidden = false;
+  comodin.hidden = false;
 
   botones.forEach((boton, indice) => {
     const contenido = boton.querySelector("span");
@@ -316,21 +81,23 @@ function mostrarPregunta() {
 
     contenido.replaceChildren();
 
-    if (opcion.imagen) {
+    if (typeof opcion === "object" && opcion.imagen) {
       const imagen = document.createElement("img");
-
       imagen.src = opcion.imagen;
-      imagen.alt = "Bandera";
+      imagen.alt = `Bandera de l'opció ${"ABCD"[indice]}`;
       imagen.className = "bandera-opcion";
-
       contenido.appendChild(imagen);
     } else {
-    contenido.textContent = opcion;
+      contenido.textContent = opcion;
     }
 
-  boton.disabled = false;
-  boton.classList.remove("correcta", "incorrecta");
-});
+    // Recupera las respuestas ocultadas por los comodines.
+    boton.hidden = false;
+    boton.disabled = false;
+    boton.classList.remove("correcta", "incorrecta");
+  });
+
+  actualizarComodin();
 
   fechaLimite = Date.now() + SEGONS_PER_PREGUNTA * 1000;
 
@@ -339,7 +106,7 @@ function mostrarPregunta() {
 }
 
 function comprobarRespuesta(indiceElegido) {
-  if (respondida) return;
+  if (cargando || respondida) return;
 
   if (Date.now() >= fechaLimite) {
     indiceElegido = null;
@@ -355,6 +122,7 @@ function comprobarRespuesta(indiceElegido) {
   });
 
   botones[actual.correcta].classList.add("correcta");
+  actualizarComodin();
 
   if (indiceElegido === null) {
     tiempo.textContent = "0 s";
@@ -365,8 +133,15 @@ function comprobarRespuesta(indiceElegido) {
   } else {
     botones[indiceElegido].classList.add("incorrecta");
 
-    mensaje.textContent =
-      `Resposta incorrecta. La correcta és: ${actual.opciones[actual.correcta]}.`;
+    const opcionCorrecta = actual.opciones[actual.correcta];
+
+    if (typeof opcionCorrecta === "string") {
+      mensaje.textContent =
+        `Resposta incorrecta. La correcta és: ${opcionCorrecta}.`;
+    } else {
+      mensaje.textContent =
+        `Resposta incorrecta. La correcta és l'opció ${"ABCD"[actual.correcta]}.`;
+    }
   }
 
   puntos.textContent = `${aciertos}/${preguntas.length}`;
@@ -381,9 +156,9 @@ function comprobarRespuesta(indiceElegido) {
 
 function mostrarResultados() {
   clearInterval(temporizador);
+  respondida = true;
 
   progreso.textContent = "PARTIDA ACABADA";
-
   pregunta.textContent =
     `Has encertat ${aciertos} de ${preguntas.length} preguntes`;
 
@@ -392,9 +167,10 @@ function mostrarResultados() {
 
   respuestas.hidden = true;
   siguiente.hidden = true;
+  comodin.hidden = true;
+  actualizarComodin();
 
   mensaje.textContent = "Gràcies per jugar!";
-
   reiniciar.hidden = false;
   reiniciar.focus();
 }
@@ -406,6 +182,8 @@ botones.forEach(boton => {
 });
 
 siguiente.addEventListener("click", () => {
+  if (cargando || !respondida) return;
+
   preguntaActual++;
 
   if (preguntaActual < preguntas.length) {
@@ -417,11 +195,120 @@ siguiente.addEventListener("click", () => {
 });
 
 reiniciar.addEventListener("click", () => {
+  if (cargando) return;
+
   preguntaActual = 0;
   aciertos = 0;
+  comodinesRestantes = MAX_COMODINES;
 
   mostrarPregunta();
   botones[0].focus();
 });
 
-mostrarPregunta();
+comodin.addEventListener("click", () => {
+  if (cargando || respondida || comodinesRestantes === 0) return;
+
+  if (Date.now() >= fechaLimite) {
+    comprobarRespuesta(null);
+    return;
+  }
+
+  const actual = preguntas[preguntaActual];
+
+  // Cada comodín elimina una respuesta incorrecta visible.
+  // Se pueden usar los dos en una misma pregunta.
+  const incorrectosVisibles = Array.from(botones).filter(
+    (boton, indice) =>
+      indice !== actual.correcta && !boton.hidden && !boton.disabled
+  );
+
+  if (incorrectosVisibles.length === 0) return;
+
+  const indiceAleatorio = Math.floor(
+    Math.random() * incorrectosVisibles.length
+  );
+
+  const botonEliminado = incorrectosVisibles[indiceAleatorio];
+
+  botonEliminado.hidden = true;
+  botonEliminado.disabled = true;
+
+  comodinesRestantes--;
+  actualizarComodin();
+
+  mensaje.textContent =
+    `S'ha eliminat una resposta incorrecta. Comodins disponibles: ${comodinesRestantes}.`;
+
+  if (comodin.disabled) {
+    const primerBotonDisponible = Array.from(botones).find(
+      boton => !boton.hidden && !boton.disabled
+    );
+
+    primerBotonDisponible?.focus();
+  }
+});
+
+async function cargarPreguntas() {
+  cargando = true;
+
+  botones.forEach(boton => {
+    boton.disabled = true;
+  });
+
+  respuestas.hidden = true;
+  siguiente.hidden = true;
+  reiniciar.hidden = true;
+  pregunta.textContent = "Carregant preguntes...";
+  actualizarComodin();
+
+  try {
+    // Ruta relativa a index.html.
+    const respuesta = await fetch("./js/preguntas.json");
+
+    if (!respuesta.ok) {
+      throw new Error(`Error carregant preguntes: ${respuesta.status}`);
+    }
+
+    const datos = await respuesta.json();
+
+    const opcionValida = opcion =>
+      typeof opcion === "string" ||
+      (
+        opcion !== null &&
+        typeof opcion === "object" &&
+        typeof opcion.imagen === "string" &&
+        opcion.imagen.trim() !== ""
+      );
+
+    const preguntasValidas =
+      Array.isArray(datos) &&
+      datos.length > 0 &&
+      datos.every(actual =>
+        actual !== null &&
+        typeof actual === "object" &&
+        typeof actual.texto === "string" &&
+        Array.isArray(actual.opciones) &&
+        actual.opciones.length === botones.length &&
+        actual.opciones.every(opcionValida) &&
+        Number.isInteger(actual.correcta) &&
+        actual.correcta >= 0 &&
+        actual.correcta < actual.opciones.length
+      );
+
+    if (!preguntasValidas) {
+      throw new Error("El format de les preguntes no és vàlid.");
+    }
+
+    preguntas = datos;
+    cargando = false;
+    mostrarPregunta();
+  } catch (error) {
+    pregunta.textContent = "No s'han pogut carregar les preguntes.";
+    mensaje.textContent =
+      "Comprova js/preguntas.json i obre el joc amb Live Server.";
+
+    console.error(error);
+  }
+}
+
+cargarPreguntas();
