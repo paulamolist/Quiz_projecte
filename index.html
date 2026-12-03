@@ -1,126 +1,65 @@
 <!DOCTYPE html>
 <html lang="ca">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Joc de preguntes</title>
+    <title>Projecte Daniel Paula Yeray</title>
 
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
+    <link rel="stylesheet" href="css/home.css">
 </head>
 
 <body>
-  <main class="juego">
-    <header class="cabecera">
-      <p id="progreso">PREGUNTA</p>
 
-      <div class="nombre-grupo">NOM DEL GRUP</div>
+    <main class="home">
 
-      <div class="marcador">
-        <span>Punts</span>
-        <span id="puntos" class="puntos">0/0</span>
-      </div>
+        <header class="capcalera">
+            <h1>PROJECTE DANIEL PAULA YERAY</h1>
+            <p>Benvingut al projecte!</p>
+        </header>
 
-      <div
-        id="tiempo"
-        class="tiempo"
-        role="timer"
-        aria-label="Temps restant"
-      >
-        15 s
-      </div>
-    </header>
+        <section class="contingut">
 
-    <section class="panel-pregunta" aria-labelledby="pregunta">
-      <h1 id="pregunta">Carregant preguntes...</h1>
-    </section>
+            <h2>Tria el teu joc</h2>
 
-    <!-- Missatges i controls entre la pregunta i les respostes -->
-    <div class="controles">
-      <p id="mensaje" role="status"></p>
+            <p>
+                Tria un dels jocs disponibles i posa a prova
+                els teus coneixements.
+            </p>
 
-      <div class="botones-controles">
-        <button
-          id="comodin"
-          class="boton-control"
-          type="button"
-          title="Elimina una resposta incorrecta. Tens dos comodins per partida."
-          disabled
-        >
-          Comodí (2/2)
-        </button>
+            <div class="jocs">
 
-        <button
-          id="siguiente"
-          class="boton-control"
-          type="button"
-          hidden
-        >
-          Pregunta següent
-        </button>
+                <a href="juego.html" class="boto-jugar">
+                    JUGAR AL QUIZ
+                </a>
 
-        <button
-          id="reiniciar"
-          class="boton-control"
-          type="button"
-          hidden
-        >
-          Tornar a jugar
-        </button>
-      </div>
-    </div>
+                <span class="boto-desactivat">
+                    PROXIMAMENT
+                </span>
 
-    <section
-      id="respuestas"
-      class="respuestas"
-      aria-label="Opcions de resposta"
-      hidden
-    >
-      <button
-        class="respuesta roja"
-        type="button"
-        data-indice="0"
-        disabled
-      >
-        <strong>A.</strong>
-        <span></span>
-      </button>
+            </div>
 
-      <button
-        class="respuesta verde"
-        type="button"
-        data-indice="1"
-        disabled
-      >
-        <strong>B.</strong>
-        <span></span>
-      </button>
+        </section>
 
-      <button
-        class="respuesta amarilla"
-        type="button"
-        data-indice="2"
-        disabled
-      >
-        <strong>C.</strong>
-        <span></span>
-      </button>
+        <section class="informacio">
 
-      <button
-        class="respuesta azul"
-        type="button"
-        data-indice="3"
-        disabled
-      >
-        <strong>D.</strong>
-        <span></span>
-      </button>
-    </section>
+            <div class="targeta">
+                <h3>44 preguntes</h3>
+                <p>Una gran varietat de preguntes per posar-te a prova.</p>
+            </div>
 
-    <noscript>
-      <p>Has d'activar JavaScript per poder jugar.</p>
-    </noscript>
-  </main>
+            <div class="targeta">
+                <h3>15 segons</h3>
+                <p>Tens un temps limitat per respondre cada pregunta.</p>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>Projecte Daniel Paula Yeray © 2026</p>
+        </footer>
+
+    </main>
+
 </body>
 </html>

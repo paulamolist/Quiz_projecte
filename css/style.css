@@ -1,392 +1,445 @@
+
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  padding: 30px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #3d4948;
-  font-family: Arial, Helvetica, sans-serif;
-  color: #161616;
+    min-height: 100vh;
+    padding: 30px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #253b42, #477b80);
+    font-family: Arial, Helvetica, sans-serif;
+    color: #173d55;
 }
 
 .juego {
-  width: 100%;
-  max-width: 950px;
-  padding: 24px;
-  border: 2px solid #91d5d8;
-  border-radius: 18px;
-  background-color: #c9f5f6;
-  box-shadow: 0 12px 30px rgb(0 0 0 / 20%);
+    width: 100%;
+    max-width: 1000px;
+    padding: 30px;
+    border-radius: 25px;
+    background: #c9f5f6;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
 }
 
-/* Cabecera */
+/* Tornar a l'inici */
+
+.tornar-inici {
+    display: inline-block;
+    margin-bottom: 22px;
+    color: #173d55;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+.tornar-inici:hover {
+    color: #287c91;
+}
+
+/* Capçalera */
 
 .cabecera {
-  display: grid;
-  grid-template-columns: 1.2fr 1.2fr 0.9fr 0.7fr;
-  align-items: center;
-  gap: 16px;
-  min-height: 88px;
-  margin-bottom: 17px;
-  font-size: 17px;
+    margin-bottom: 25px;
 }
 
-.cabecera > * {
-  min-width: 0;
+.cabecera-superior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(23, 61, 85, 0.2);
+    margin-bottom: 20px;
 }
 
-#progreso {
-  margin: 0;
+.identidad {
+    text-align: left;
 }
 
-.nombre-grupo,
-.tiempo {
-  padding: 17px 12px;
-  border-radius: 7px;
-  background-color: #fff;
-  text-align: center;
+.identidad h1 {
+    font-size: 24px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
 }
 
-.nombre-grupo {
-  overflow-wrap: anywhere;
+.identidad p {
+    color: #42636d;
+    font-size: 15px;
 }
+
+/* Marcador */
 
 .marcador {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
 }
 
-.puntos {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background-color: #ffe252;
-  font-size: 22px;
+.dato {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 190px;
+    height: 55px;
+    padding: 10px 22px;
+    border-radius: 50px;
+    background: #ffe252;
+    color: #173d55;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.dato span {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.dato strong {
+    font-size: 19px;
+    color: #173d55;
 }
 
 .tiempo {
-  font-size: 23px;
-  white-space: nowrap;
+    min-width: 85px;
+    padding: 16px;
+    border-radius: 12px;
+    background: white;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
 }
 
 .tiempo.urgente {
-  color: #b51f24;
-  background-color: #ffe3e3;
-  font-weight: bold;
+    color: #b51f24;
+    background: #ffe3e3;
 }
 
-/* Enunciado e imagen de la pregunta */
+.progreso {
+    color: #42636d;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Pregunta */
 
 .panel-pregunta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 160px;
-  padding: 24px;
-  border-radius: 45px;
-  background-color: #fff4c2;
-  text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    min-height: 220px;
+    padding: 30px;
+    border-radius: 20px;
+    background: #fff4c2;
+    text-align: center;
 }
 
-.panel-pregunta h1 {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  min-width: 0;
-  max-width: 100%;
-  margin: 0;
-  font-size: 28px;
-  font-weight: 400;
-  overflow-wrap: anywhere;
+.panel-pregunta h2 {
+    max-width: 100%;
+    font-size: 28px;
+    line-height: 1.4;
+    font-weight: 600;
+    overflow-wrap: anywhere;
 }
 
 .bandera-pregunta {
-  display: block;
-  width: 120px;
-  max-width: 100%;
-  height: 80px;
-  object-fit: contain;
+    display: block;
+    width: 130px;
+    max-width: 100%;
+    height: 85px;
+    object-fit: contain;
+    margin: 0 auto;
 }
 
-/* Mensajes, comodín y botones de navegación */
+/* Dificultat */
+
+.dificultad {
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.dificultad.facil {
+    background: #b9edb1;
+    color: #205b29;
+}
+
+.dificultad.media {
+    background: #ffe49a;
+    color: #805400;
+}
+
+.dificultad.dificil {
+    background: #ffc0c0;
+    color: #8b2020;
+}
+
+/* Controls */
 
 .controles {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-height: 115px;
-  padding: 16px 0;
-  text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    min-height: 115px;
+    padding: 20px 0;
+    text-align: center;
 }
 
 #mensaje {
-  max-width: 100%;
-  margin: 0;
-  font-size: 18px;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
+    max-width: 100%;
+    font-size: 17px;
+    line-height: 1.5;
+    font-weight: bold;
+    overflow-wrap: anywhere;
 }
 
 #mensaje:empty {
-  display: none;
+    display: none;
 }
 
 .botones-controles {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
 }
 
 .boton-control {
-  max-width: 100%;
-  min-height: 44px;
-  padding: 12px 24px;
-  border: 2px solid transparent;
-  border-radius: 7px;
-  background-color: #173d55;
-  color: #fff;
-  font: inherit;
-  cursor: pointer;
-  transition: background-color 0.15s, transform 0.15s;
+    min-height: 46px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    background: #173d55;
+    color: white;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
 }
 
 .boton-control:hover:not(:disabled) {
-  background-color: #245b7c;
-  transform: translateY(-2px);
+    background: #287c91;
+    transform: translateY(-2px);
 }
 
-#comodin {
-  background-color: #ffe252;
-  color: #161616;
-  font-weight: bold;
+.comodin {
+    background: #ffe252;
+    color: #173d55;
 }
 
-#comodin:hover:not(:disabled) {
-  background-color: #f5d437;
+.comodin:hover:not(:disabled) {
+    background: #f5d437;
 }
 
-.boton-control:disabled,
-#comodin:disabled {
-  background-color: #d3d9dc;
-  color: #50585c;
-  cursor: not-allowed;
-  transform: none;
+.boton-control:disabled {
+    background: #d3d9dc;
+    color: #687176;
+    cursor: not-allowed;
+    transform: none;
 }
 
-/* Respuestas */
+/* Respostes */
 
 .respuestas {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  width: 100%;
-  margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
 }
 
 .respuesta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-  min-height: 100px;
-  padding: 20px;
-  border: 3px solid transparent;
-  border-radius: 7px;
-  color: #000;
-  font: inherit;
-  font-size: 22px;
-  text-align: left;
-  cursor: pointer;
-  transition: transform 0.15s, filter 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    min-width: 0;
+    min-height: 105px;
+    padding: 22px;
+    border: 3px solid transparent;
+    border-radius: 15px;
+    color: #102b38;
+    font: inherit;
+    font-size: 21px;
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, filter 0.2s, border 0.2s;
 }
 
 .respuesta strong {
-  flex-shrink: 0;
-  font-size: 25px;
+    flex-shrink: 0;
+    font-size: 25px;
 }
 
 .respuesta > span {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-  overflow-wrap: anywhere;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: center;
 }
 
 .bandera-opcion {
-  display: block;
-  width: 65px;
-  max-width: 100%;
-  height: 40px;
-  object-fit: contain;
+    display: block;
+    width: 70px;
+    max-width: 100%;
+    height: 45px;
+    object-fit: contain;
+    margin: 0 auto;
 }
 
 .roja {
-  background-color: #ff5458;
+    background: #ff777a;
 }
 
 .verde {
-  background-color: #7bd84e;
+    background: #a4e47f;
 }
 
 .amarilla {
-  background-color: #ffe252;
+    background: #ffe77a;
 }
 
 .azul {
-  background-color: #32aff5;
+    background: #79cafa;
 }
 
 .respuesta:hover:not(:disabled) {
-  filter: brightness(1.05);
-  transform: translateY(-3px);
+    filter: brightness(1.05);
+    transform: translateY(-3px);
 }
 
 .respuesta:disabled {
-  cursor: default;
+    cursor: default;
 }
 
 .respuesta.correcta {
-  border-color: #165b24;
-  box-shadow: 0 0 0 3px #fff;
+    border-color: #165b24;
+    box-shadow: 0 0 0 3px white;
 }
 
 .respuesta.incorrecta {
-  border-color: #861b20;
-  opacity: 0.65;
+    border-color: #861b20;
+    opacity: 0.6;
 }
 
-/* Navegación con teclado */
+/* Accessibilitat */
 
 .respuesta:focus-visible,
-.boton-control:focus-visible {
-  outline: 4px solid #162d49;
-  outline-offset: 4px;
+.boton-control:focus-visible,
+.tornar-inici:focus-visible {
+    outline: 4px solid #162d49;
+    outline-offset: 4px;
 }
-
-/* Permite ocultar respuestas con el comodín y cambiar de pantalla */
 
 [hidden] {
-  display: none !important;
+    display: none !important;
 }
 
-/* Tabletas y pantallas pequeñas */
+/* Tauletes */
 
 @media (max-width: 750px) {
-  .juego {
-    padding: 16px;
-  }
+    .juego {
+        padding: 22px;
+    }
 
-  .cabecera {
-    grid-template-columns: 1fr 1fr;
-    font-size: 16px;
-  }
+    .cabecera-superior {
+        align-items: flex-start;
+    }
 
-  .marcador {
-    justify-content: flex-start;
-  }
+    .identidad h1 {
+        font-size: 20px;
+    }
 
-  .panel-pregunta {
-    min-height: 150px;
-    padding: 20px;
-    border-radius: 40px;
-  }
+    .panel-pregunta {
+        min-height: 190px;
+    }
 
-  .panel-pregunta h1 {
-    font-size: 26px;
-  }
+    .panel-pregunta h2 {
+        font-size: 24px;
+    }
 
-  .respuestas {
-    gap: 18px;
-  }
-
-  .respuesta {
-    padding: 16px;
-    font-size: 18px;
-  }
+    .respuesta {
+        min-height: 90px;
+        padding: 16px;
+        font-size: 18px;
+    }
 }
 
-/* Móviles */
+/* Mòbils */
 
-@media (max-width: 420px) {
-  body {
-    padding: 16px 10px;
-  }
+@media (max-width: 500px) {
+    body {
+        padding: 14px 9px;
+    }
 
-  .juego {
-    padding: 16px;
-  }
+    .juego {
+        padding: 18px;
+        border-radius: 18px;
+    }
 
-  .cabecera {
-    gap: 12px;
-    font-size: 14px;
-  }
+    .cabecera-superior {
+        flex-direction: column;
+    }
 
-  .marcador {
-    gap: 8px;
-  }
+    .marcador {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
 
-  .puntos {
-    width: 54px;
-    height: 54px;
-    font-size: 19px;
-  }
+    .dato {
+        min-width: 190px;
+    }
 
-  .tiempo {
-    font-size: 20px;
-  }
+    .panel-pregunta {
+        min-height: 170px;
+        padding: 20px;
+    }
 
-  .panel-pregunta {
-    padding: 18px;
-    border-radius: 30px;
-  }
+    .panel-pregunta h2 {
+        font-size: 21px;
+    }
 
-  .panel-pregunta h1 {
-    font-size: 23px;
-  }
+    .respuestas {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
 
-  #mensaje {
-    font-size: 16px;
-  }
+    .respuesta {
+        min-height: 75px;
+    }
 
-  .botones-controles {
-    flex-direction: column;
-  }
+    .botones-controles {
+        flex-direction: column;
+    }
 
-  .boton-control {
-    width: 100%;
-  }
-
-  .respuestas {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .respuesta {
-    min-height: 75px;
-  }
+    .boton-control {
+        width: 100%;
+    }
 }
+
+/* Reduir animacions */
 
 @media (prefers-reduced-motion: reduce) {
-  .respuesta,
-  .boton-control {
-    transition: none;
-  }
+    .respuesta,
+    .boton-control,
+    .tornar-inici {
+        transition: none;
+    }
 }

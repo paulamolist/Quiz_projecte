@@ -34,6 +34,8 @@ function obtenerDificultad(id) {
   if (dificultades.facil.has(id)) return "facil";
   if (dificultades.media.has(id)) return "media";
   if (dificultades.dificil.has(id)) return "dificil";
+
+  return "facil";
 }
 
 function obtenerPuntos(dificultat) {
@@ -96,13 +98,13 @@ function mostrarPregunta() {
 
   const actual = preguntas[preguntaActual];
   const niveles = {
-  facil: "Fàcil",
-  media: "Mitjana",
-  dificil: "Difícil"
-};
+    facil: "Fàcil",
+    media: "Mitjana",
+    dificil: "Difícil"
+  };
 
-dificultad.textContent = niveles[actual.dificultat];
-dificultad.className = `dificultad ${actual.dificultat}`;
+  dificultad.textContent = niveles[actual.dificultat];
+  dificultad.className = `dificultad ${actual.dificultat}`;
   respondida = false;
 
   progreso.textContent =
@@ -125,7 +127,7 @@ dificultad.className = `dificultad ${actual.dificultat}`;
     pregunta.appendChild(imagen);
   }
 
-  puntos.textContent = `${aciertos} punts`;
+   puntos.textContent = `${aciertos} punts`;
   mensaje.textContent = "";
 
   siguiente.hidden = true;
@@ -187,10 +189,10 @@ function comprobarRespuesta(indiceElegido) {
     tiempo.textContent = "0 s";
     mensaje.textContent = "S'ha acabat el temps!";
   } else if (indiceElegido === actual.correcta) {
-  aciertos += obtenerPuntos(actual.dificultat);
-  mensaje.textContent =
-    `Resposta correcta! +${obtenerPuntos(actual.dificultat)} punts.`;
-} else {
+    aciertos += obtenerPuntos(actual.dificultat);
+    mensaje.textContent =
+      `Resposta correcta! +${obtenerPuntos(actual.dificultat)} punts.`;
+  } else {
     botones[indiceElegido].classList.add("incorrecta");
 
     const opcionCorrecta = actual.opciones[actual.correcta];
@@ -204,7 +206,7 @@ function comprobarRespuesta(indiceElegido) {
     }
   }
 
- puntos.textContent = `${aciertos} punts`;
+  puntos.textContent = `${aciertos} punts`;
 
   siguiente.textContent =
     preguntaActual === preguntas.length - 1
@@ -221,8 +223,8 @@ function mostrarResultados() {
   progreso.textContent = "PARTIDA ACABADA";
 
   pregunta.textContent =
-    `Has encertat ${aciertos} de ${preguntas.length} preguntes`;
-
+    `Has aconseguit ${aciertos} punts!`;
+  
   tiempo.textContent = "FI";
   tiempo.classList.remove("urgente");
 
@@ -372,8 +374,7 @@ async function cargarPreguntas() {
 
     // Conserva los id del JSON o los asigna antes de mezclar.
     preguntas = datos.map((actual, indice) => {
-      const id = actual.id ?? indice + 1;
-
+      const id = Number(actual.id ?? indice + 1);
       return {
         ...actual,
         id: id,

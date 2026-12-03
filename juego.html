@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Projecte Daniel Paula Yeray - Joc</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+
+<body>
+  <main class="juego">
+
+    <a href="index.html" class="tornar-inici">← Tornar a l'inici</a>
+
+    <header class="cabecera">
+      <div class="cabecera-superior">
+        <div class="identidad">
+          <h1>PROJECTE DANIEL PAULA YERAY</h1>
+          <p>Posa a prova els teus coneixements!</p>
+        </div>
+
+        <div class="marcador">
+    <div class="dato">
+        <span>Punts</span>
+        <strong id="puntos">0 punts</strong>
+    </div>
+
+    <div id="tiempo" class="tiempo">
+        15 s
+    </div>
+</div>
+
+      <p id="progreso" class="progreso">PREGUNTA</p>
+    </header>
+
+    <section class="panel-pregunta" aria-labelledby="pregunta">
+
+      <div id="dificultad" class="dificultad facil">
+        Fàcil
+      </div>
+
+      <h2 id="pregunta">Carregant preguntes...</h2>
+
+    </section>
+
+    <div class="controles">
+      <p id="mensaje" role="status"></p>
+
+      <div class="botones-controles">
+
+        <button
+          id="comodin"
+          class="boton-control comodin"
+          type="button"
+          title="Elimina una resposta incorrecta. Tens dos comodins per partida."
+          disabled
+        >
+          Comodí (2/2)
+        </button>
+
+        <button
+          id="siguiente"
+          class="boton-control"
+          type="button"
+          hidden
+        >
+          Pregunta següent
+        </button>
+
+        <button
+          id="reiniciar"
+          class="boton-control"
+          type="button"
+          hidden
+        >
+          Tornar a jugar
+        </button>
+
+      </div>
+    </div>
+
+    <section
+      id="respuestas"
+      class="respuestas"
+      aria-label="Opcions de resposta"
+      hidden
+    >
+
+      <button class="respuesta roja" type="button" data-indice="0" disabled>
+        <strong>A.</strong>
+        <span></span>
+      </button>
+
+      <button class="respuesta verde" type="button" data-indice="1" disabled>
+        <strong>B.</strong>
+        <span></span>
+      </button>
+
+      <button class="respuesta amarilla" type="button" data-indice="2" disabled>
+        <strong>C.</strong>
+        <span></span>
+      </button>
+
+      <button class="respuesta azul" type="button" data-indice="3" disabled>
+        <strong>D.</strong>
+        <span></span>
+      </button>
+
+    </section>
+
+    <noscript>
+      <p>Has d'activar JavaScript per poder jugar.</p>
+    </noscript>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,186 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #253b42, #477b80);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #ffffff;
+}
+
+.home {
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+}
+
+.capcalera {
+    margin-bottom: 45px;
+}
+
+.capcalera h1 {
+    font-size: 42px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.capcalera p {
+    font-size: 18px;
+}
+
+.contingut {
+    background: #c9f5f6;
+    color: #173d55;
+    padding: 55px 30px;
+    border-radius: 25px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+.contingut h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.contingut > p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+.jocs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.boto-jugar,
+.boto-desactivat {
+    display: inline-block;
+    padding: 18px 45px;
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.boto-jugar {
+    background: #173d55;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.boto-jugar:hover {
+    background: #287c91;
+    transform: scale(1.05);
+}
+
+.boto-desactivat {
+    background: #999999;
+    color: #eeeeee;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.informacio {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 45px;
+}
+
+.targeta {
+    background: white;
+    color: #173d55;
+    padding: 22px;
+    border-radius: 12px;
+    width: 220px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+.targeta h3 {
+    color: #173d55;
+    margin-bottom: 10px;
+}
+
+.targeta p {
+    color: #405b68;
+    line-height: 1.5;
+}
+
+footer {
+    margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+    .capcalera h1 {
+        font-size: 30px;
+        
+    }
+
+    .contingut h2 {
+        font-size: 27px;
+    }
+
+    .informacio {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    width: fit-content;
+    max-width: 100%;
+    margin: 35px auto 0;
+    padding: 20px 25px;
+    background: rgba(15, 42, 48, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.targeta {
+    width: 230px;
+    padding: 12px 20px;
+    background: transparent;
+    color: white;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+.targeta h3 {
+    color: #ffe252;
+    margin-bottom: 12px;
+    font-size: 19px;
+}
+
+.targeta p {
+    color: #ffffff;
+    line-height: 1.5;
+    font-size: 15px;
+}
+
+.targeta + .targeta {
+    border-left: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+    .targeta:hover {
+        transform: translateY(-5px);
+    }
+
+    .jocs {
+        flex-direction: column;
+    }
+
+    .boto-jugar,
+    .boto-desactivat {
+        width: 100%;
+    }
+}
