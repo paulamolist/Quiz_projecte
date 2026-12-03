@@ -13,6 +13,40 @@ const mensaje = document.querySelector("#mensaje");
 const siguiente = document.querySelector("#siguiente");
 const reiniciar = document.querySelector("#reiniciar");
 const comodin = document.querySelector("#comodin");
+const dificultad = document.querySelector("#dificultad");
+
+const dificultades = {
+  facil: new Set([
+    1, 3, 4, 6, 7, 9, 11, 13, 14, 16,
+    25, 26, 27, 28, 29, 31, 32, 34,
+    36, 37, 38, 39, 40, 42
+  ]),
+  media: new Set([
+    2, 5, 8, 10, 12, 15, 17, 18, 19,
+    20, 23, 33, 35, 41
+  ]),
+  dificil: new Set([
+    21, 22, 24, 30, 43, 44
+  ])
+};
+
+function obtenerDificultad(id) {
+  if (dificultades.facil.has(id)) return "facil";
+  if (dificultades.media.has(id)) return "media";
+  if (dificultades.dificil.has(id)) return "dificil";
+}
+
+function obtenerPuntos(dificultat) {
+  const puntosPorDificultad = {
+    facil: 10,
+    media: 20,
+    dificil: 30
+  };
+
+  return puntosPorDificultad[dificultat];
+}
+
+
 
 let preguntaActual = 0;
 let aciertos = 0;
@@ -22,13 +56,17 @@ let fechaLimite;
 let comodinesRestantes = MAX_COMODINES;
 let cargando = true;
 
-// Mezcla las preguntas sin modificar sus identificadores.
-function mezclarPreguntas() {
-  for (let i = preguntas.length - 1; i > 0; i--) {
+function mezclarLista(lista) {
+  for (let i = lista.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-
-    [preguntas[i], preguntas[j]] = [preguntas[j], preguntas[i]];
+    [lista[i], lista[j]] = [lista[j], lista[i]];
   }
+
+  return lista;
+}
+
+function mezclarPreguntas() {
+  preguntas = mezclarLista(preguntas);
 }
 
 function actualizarComodin() {
@@ -57,6 +95,14 @@ function mostrarPregunta() {
   clearInterval(temporizador);
 
   const actual = preguntas[preguntaActual];
+  const niveles = {
+  facil: "Fàcil",
+  media: "Mitjana",
+  dificil: "Difícil"
+};
+
+dificultad.textContent = niveles[actual.dificultat];
+dificultad.className = `dificultad ${actual.dificultat}`;
   respondida = false;
 
   progreso.textContent =
@@ -79,7 +125,7 @@ function mostrarPregunta() {
     pregunta.appendChild(imagen);
   }
 
-  puntos.textContent = `${aciertos}/${preguntas.length}`;
+  puntos.textContent = `${aciertos} punts`;
   mensaje.textContent = "";
 
   siguiente.hidden = true;
@@ -141,9 +187,10 @@ function comprobarRespuesta(indiceElegido) {
     tiempo.textContent = "0 s";
     mensaje.textContent = "S'ha acabat el temps!";
   } else if (indiceElegido === actual.correcta) {
-    aciertos++;
-    mensaje.textContent = "Resposta correcta!";
-  } else {
+  aciertos += obtenerPuntos(actual.dificultat);
+  mensaje.textContent =
+    `Resposta correcta! +${obtenerPuntos(actual.dificultat)} punts.`;
+} else {
     botones[indiceElegido].classList.add("incorrecta");
 
     const opcionCorrecta = actual.opciones[actual.correcta];
@@ -157,7 +204,7 @@ function comprobarRespuesta(indiceElegido) {
     }
   }
 
-  puntos.textContent = `${aciertos}/${preguntas.length}`;
+ puntos.textContent = `${aciertos} punts`;
 
   siguiente.textContent =
     preguntaActual === preguntas.length - 1
@@ -324,12 +371,35 @@ async function cargarPreguntas() {
     }
 
     // Conserva los id del JSON o los asigna antes de mezclar.
-    preguntas = datos.map((actual, indice) => ({
-      ...actual,
-      id: actual.id ?? indice + 1
-    }));
+    preguntas = datos.map((actual, indice) => {
+      const id = actual.id ?? indice + 1;
 
-    mezclarPreguntas();
+      return {
+        ...actual,
+        id: id,
+        dificultat: obtenerDificultad(id)
+      };
+    });
+
+    // Seleccionar preguntas según su dificultad.
+    const faciles = mezclarLista(
+      preguntas.filter(p => p.dificultat === "facil")
+    ).slice(0, 10);
+
+    const medias = mezclarLista(
+      preguntas.filter(p => p.dificultat === "media")
+    ).slice(0, 5);
+
+    const dificiles = mezclarLista(
+      preguntas.filter(p => p.dificultat === "dificil")
+    ).slice(0, 5);
+
+    // Combinar las 20 preguntas y mezclarlas.
+    preguntas = mezclarLista([
+      ...faciles,
+      ...medias,
+      ...dificiles
+    ]);
 
     cargando = false;
     mostrarPregunta();
