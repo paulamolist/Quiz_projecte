@@ -22,8 +22,19 @@ let fechaLimite;
 let comodinesRestantes = MAX_COMODINES;
 let cargando = true;
 
+// Mezcla las preguntas sin modificar sus identificadores.
+function mezclarPreguntas() {
+  for (let i = preguntas.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [preguntas[i], preguntas[j]] = [preguntas[j], preguntas[i]];
+  }
+}
+
 function actualizarComodin() {
-  comodin.textContent = `Comodí (${comodinesRestantes}/${MAX_COMODINES})`;
+  comodin.textContent =
+    `Comodí (${comodinesRestantes}/${MAX_COMODINES})`;
+
   comodin.disabled =
     cargando || respondida || comodinesRestantes === 0;
 }
@@ -64,6 +75,7 @@ function mostrarPregunta() {
     imagen.src = actual.imagen;
     imagen.alt = "Bandera de la pregunta";
     imagen.className = "bandera-pregunta";
+
     pregunta.appendChild(imagen);
   }
 
@@ -81,17 +93,18 @@ function mostrarPregunta() {
 
     contenido.replaceChildren();
 
-    if (typeof opcion === "object" && opcion.imagen) {
+    if (typeof opcion === "object" && opcion !== null && opcion.imagen) {
       const imagen = document.createElement("img");
       imagen.src = opcion.imagen;
       imagen.alt = `Bandera de l'opció ${"ABCD"[indice]}`;
       imagen.className = "bandera-opcion";
+
       contenido.appendChild(imagen);
     } else {
       contenido.textContent = opcion;
     }
 
-    // Recupera las respuestas ocultadas por los comodines.
+    // Recupera las opciones ocultadas en la pregunta anterior.
     boton.hidden = false;
     boton.disabled = false;
     boton.classList.remove("correcta", "incorrecta");
@@ -159,6 +172,7 @@ function mostrarResultados() {
   respondida = true;
 
   progreso.textContent = "PARTIDA ACABADA";
+
   pregunta.textContent =
     `Has encertat ${aciertos} de ${preguntas.length} preguntes`;
 
@@ -171,16 +185,19 @@ function mostrarResultados() {
   actualizarComodin();
 
   mensaje.textContent = "Gràcies per jugar!";
+
   reiniciar.hidden = false;
   reiniciar.focus();
 }
 
+// Responder una pregunta.
 botones.forEach(boton => {
   boton.addEventListener("click", () => {
     comprobarRespuesta(Number(boton.dataset.indice));
   });
 });
 
+// Pasar a la siguiente pregunta o mostrar resultados.
 siguiente.addEventListener("click", () => {
   if (cargando || !respondida) return;
 
@@ -194,6 +211,7 @@ siguiente.addEventListener("click", () => {
   }
 });
 
+// Iniciar otra partida con dos comodines y un nuevo orden.
 reiniciar.addEventListener("click", () => {
   if (cargando) return;
 
@@ -201,10 +219,13 @@ reiniciar.addEventListener("click", () => {
   aciertos = 0;
   comodinesRestantes = MAX_COMODINES;
 
+  mezclarPreguntas();
   mostrarPregunta();
   botones[0].focus();
 });
 
+// Cada comodín elimina una respuesta incorrecta visible.
+// Se pueden utilizar los dos en una misma pregunta.
 comodin.addEventListener("click", () => {
   if (cargando || respondida || comodinesRestantes === 0) return;
 
@@ -215,11 +236,11 @@ comodin.addEventListener("click", () => {
 
   const actual = preguntas[preguntaActual];
 
-  // Cada comodín elimina una respuesta incorrecta visible.
-  // Se pueden usar los dos en una misma pregunta.
   const incorrectosVisibles = Array.from(botones).filter(
     (boton, indice) =>
-      indice !== actual.correcta && !boton.hidden && !boton.disabled
+      indice !== actual.correcta &&
+      !boton.hidden &&
+      !boton.disabled
   );
 
   if (incorrectosVisibles.length === 0) return;
@@ -248,6 +269,7 @@ comodin.addEventListener("click", () => {
   }
 });
 
+// Leer las preguntas desde el archivo JSON.
 async function cargarPreguntas() {
   cargando = true;
 
@@ -262,11 +284,13 @@ async function cargarPreguntas() {
   actualizarComodin();
 
   try {
-    // Ruta relativa a index.html.
+    // Esta ruta se calcula desde index.html.
     const respuesta = await fetch("./js/preguntas.json");
 
     if (!respuesta.ok) {
-      throw new Error(`Error carregant preguntes: ${respuesta.status}`);
+      throw new Error(
+        `Error carregant preguntes: ${respuesta.status}`
+      );
     }
 
     const datos = await respuesta.json();
@@ -299,11 +323,19 @@ async function cargarPreguntas() {
       throw new Error("El format de les preguntes no és vàlid.");
     }
 
-    preguntas = datos;
+    // Conserva los id del JSON o los asigna antes de mezclar.
+    preguntas = datos.map((actual, indice) => ({
+      ...actual,
+      id: actual.id ?? indice + 1
+    }));
+
+    mezclarPreguntas();
+
     cargando = false;
     mostrarPregunta();
   } catch (error) {
     pregunta.textContent = "No s'han pogut carregar les preguntes.";
+
     mensaje.textContent =
       "Comprova js/preguntas.json i obre el joc amb Live Server.";
 
